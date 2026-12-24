@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aloo ♡</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", sans-serif;
+  background: linear-gradient(135deg, #ffe5ef, #fff0f5, #fce1ed);
+  color: #b84d78;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+.container {
+  width: 90%;
+  max-width: 430px;
+  padding: 30px 20px;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.4;
+}
+
+p {
+  color: #a45b79;
+  line-height: 1.7;
+}
+
+.envelope {
+  font-size: 100px;
+  cursor: pointer;
+  display: inline-block;
+  animation: bounce 2s infinite;
+  margin: 20px;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+button {
+  border: none;
+  padding: 14px 25px;
+  border-radius: 30px;
+  background: #ed85ad;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 8px;
+  box-shadow: 0 5px 12px #e9a8c1;
+  transition: transform .2s;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+.secondary {
+  background: white;
+  color: #bd6288;
+}
+
+.screen {
+  display: none;
+  animation: appear .7s ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  font-size: 22px;
+  pointer-events: none;
+  animation: floatUp 7s linear forwards;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.music {
+  display: inline-block;
+  margin-top: 20px;
+  color: #b84d78;
+  text-decoration: none;
+  border: 1px solid #e9a8c1;
+  border-radius: 25px;
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+.small {
+  font-size: 13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- Opening screen -->
+  <section id="opening" class="screen active">
+    <div class="envelope" onclick="openLetter()">💌</div>
+
+    <h1>Hey, Aloo! 🎀</h1>
+
+    <p>
+      You've got a little surprise waiting for you.
+      <br>
+      Tap the envelope to open it!
+    </p>
+
+    <button onclick="openLetter()">Open the letter 💗</button>
+  </section>
+
+  <!-- Question screen -->
+  <section id="question" class="screen">
+
+    <div style="font-size:75px">🐻💗</div>
+
+    <h1>Aloo, may I be your Valentine?</h1>
+
+    <p>
+      There's something I've been wanting to ask you...
+      <br>
+      So, what do you say? 🙈
+    </p>
+
+    <button onclick="sayYes()">
+      YES! 💕
+    </button>
+
+    <button class="secondary" onclick="sayNo()">
+      I'd rather not 💗
+    </button>
+
+    <br>
+
+    <a class="music"
+       href="https://open.spotify.com/search/Sparks%20Coldplay"
+       target="_blank"
+       rel="noopener">
+       🎵 A song that reminds me of you
+    </a>
+
+  </section>
+
+  <!-- Yes screen -->
+  <section id="celebration" class="screen">
+
+    <div style="font-size:85px">🥹💖</div>
+
+    <h1>YAYYYY, ALOO!!</h1>
+
+    <p>
+      You just made this little corner of the internet
+      a whole lot happier. 💗
+    </p>
+
+    <h2>Happy Valentine's Day! 🌷</h2>
+
+    <p class="small">
+      Here's to making a beautiful memory together. ♡
+    </p>
+
+    <div style="font-size:35px">
+      💐 💕 🧸 💕 💐
+    </div>
+
+  </section>
+
+  <!-- Respectful response -->
+  <section id="decline" class="screen">
+
+    <div style="font-size:75px">🌷</div>
+
+    <h1>That's okay, Aloo.</h1>
+
+    <p>
+      Thank you for being honest.
+      I hope you have a lovely Valentine's Day. 💗
+    </p>
+
+  </section>
+
+</div>
+
+<script>
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+}
+
+function openLetter() {
+  showScreen("question");
+}
+
+function sayYes() {
+  showScreen("celebration");
+
+  for (let i = 0; i < 35; i++) {
+    setTimeout(createHeart, i * 100);
+  }
+}
+
+function sayNo() {
+  showScreen("decline");
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+  heart.innerHTML = ["💗", "💕", "💖", "🌸", "♡"][
+    Math.floor(Math.random() * 5)
+  ];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 8000);
+}
+
+// Gentle floating hearts
+setInterval(createHeart, 1300);
+
+</script>
+
+</body>
+</html>
