@@ -129,7 +129,11 @@ button:active {
 <body>
 
 <div class="container">
-
+<!-- Already opened screen -->
+<section id="alreadyOpened" class="screen">
+  <h1>You've already opened this little surprise. 💗</h1>
+  <p>Some moments are meant to happen just once. 🌷</p>
+</section>
   <!-- Opening screen -->
   <section id="opening" class="screen active">
     <div class="envelope" onclick="openLetter()">💌</div>
@@ -223,6 +227,7 @@ function showScreen(id) {
 }
 
 function openLetter() {
+  localStorage.setItem("alooLetterOpened", "yes");
   showScreen("question");
 }
 
@@ -256,7 +261,12 @@ function createHeart() {
 
 // Gentle floating hearts
 setInterval(createHeart, 1300);
-
+  
+document.addEventListener("DOMContentLoaded", function() {
+  if (localStorage.getItem("alooLetterOpened") === "yes") {
+    showScreen("alreadyOpened");
+  }
+});
 </script>
 
 </body>
